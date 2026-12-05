@@ -1,0 +1,154 @@
+* Mixed vendor-parameter and behavioral models for LTspice.
+* See README for the origin and limits of each part.
+.func smoothen(x,center,width) {0.5*(1+tanh((x-center)/width))}
+.model SRC_SW SW(Ron=8m Roff=100Meg Vt=.5 Vh=.02)
+.model Z12 D(Is=1n N=1.5 Rs=4 Bv=12 Ibv=5m Cjo=80p Tt=20n)
+.model REDLED D(Is=2e-20 N=1.7 Rs=10 Cjo=14p)
+.model RTCMOS PMOS(Level=1 Vto=-.9 Kp=.24 Rd=.18 Rs=.1 Cbd=60p Cbs=60p)
+.model bdy_main D(Is=10n N=1.15 Rs=.025 Cjo=150p Tt=25n Bv=75)
+.model bdy_secondary D(Is=20n N=1.2 Rs=.024 Cjo=200p Tt=12n Bv=22)
+.model high_main SW(Ron=28m Roff=50Meg Vt=.5 Vh=.1)
+.model low_main SW(Ron=13m Roff=50Meg Vt=.5 Vh=.1)
+.model high_secondary SW(Ron=25m Roff=50Meg Vt=.5 Vh=.1)
+.model low_secondary SW(Ron=15m Roff=50Meg Vt=.5 Vh=.1)
+.model SI7113_fit VDMOS(pchan Vto=-2.65 Kp=12 Rd=.066 Rs=.020 Rg=2.5
++ Cgdmax=520p Cgdmin=20p Cgs=600p Cjo=330p Is=1n Tt=45n BV=100)
+.subckt SI7113ADN_LT drain gate source
+Mqp drain gate source SI7113_fit
+.ends SI7113ADN_LT
+
+.subckt MLCC p n params: c0=1u knee=10 floor=.15 r=.01 l=.6n
+LP p esr {l} Rser=1m
+RESR esr dielectric {r}
+Ccharge dielectric n Q={c0*(floor*x+(1-floor)*knee*atan(x/knee))}
+BLeak dielectric n I={V(dielectric,n)/1G}
+.ends MLCC
+
+.subckt BLM18KG221 p n
+Rdc p a .05
+Lcore a n 440n
+Rloss a n 360
+Cstray a n .7p
+.ends BLM18KG221
+
+* Controlled voltage sources behind finite switch resistance, equivalent input
+* current proportional to transferred power. Use for slow startup/load events.
+.subckt FAN65008B_AVG vin hv en pvcc vcc ext fb comp ss boot ph sw lg g params: gateok=1 delay=0
+REN en g 150k
+Bclamp en g I={max(V(en,g)-2.5,0)/200k}
+Bhvbias hv g I={166u*smoothen(V(hv,g),4.3,.12)}
+Bldo hv pvcc I={smoothen(V(hv,g),4.4,.15)*smoothen(V(en,g),1.22,.011)*(1-smoothen(V(ext,g),4.75,.065))*limit((5.06-V(pvcc,g))/1.8,0,.135)}
+Bext ext pvcc I={smoothen(V(ext,g),4.75,.065)*limit(V(ext,pvcc)/.7,0,.18)}
+Rdrive_current pvcc g 450
+Bvalid valid g V={gateok*smoothen(V(en,g),1.22,.04)*(1-smoothen(V(en,g),7.50,.060))*smoothen(V(vcc,g),3.85,.1)*smoothen(V(hv,g),4.35,.1)*smoothen(time,delay,50u)}
+Bss g ss I={5u*V(valid,g)-max(V(ss,g)-.64,0)/1k-(1-V(valid,g))*V(ss,g)/100}
+Rssdc ss g 1G
+Btarget target g V={min(max(V(ss,g),0),.6)*25/3}
+Berr err g V={V(target,g)-V(fb,g)*25/3}
+Bint g integral I={.002*V(err,g)}
+Cint integral g 330n
+Rint integral g 1Meg
+Bis isamp g V={I(Vavg_sense)}
+Ravg_i isamp slow_i 1k
+Cavg_i slow_i g 180n
+Bdrive avg g V={V(valid,g)*limit(V(target,g)+.55*V(err,g)+limit(V(integral,g),-1,1)-.30*V(isamp,slow_i)-2*max(V(isamp,g)-12,0),0,.93*max(V(vin,g),0))}
+Rcompbias comp g 150k
+Vavg_sense avg avg_sense 0
+Ravg_loss avg_sense sw .034
+Bavg_input vin g I={max(0,I(Vavg_sense))*V(avg,g)/max(4.5,V(vin,g))/.96}
+Rkelvin ph sw .025
+Dboot pvcc boot D_BOOT
+Rbootleak boot ph 5Meg
+Rlg lg g 100Meg
+.ends FAN65008B_AVG
+
+.subckt TPS566242_AVG vin sw en fb g params: switching=1 ratio=1.75 f2=650k
+Bactive active g V={switching*smoothen(V(vin,g),3.05,.10)*smoothen(V(en,g),1.32,.08)}
+Bsoft g ss2 I={10u*V(active,g)-max(V(ss2,g)-.625,0)/1k-(1-V(active,g))*V(ss2,g)/200}
+Csoft ss2 g 17n
+Rsoft ss2 g 1G
+Btarget2 target2 g V={min(max(V(ss2,g),0),.6)*ratio}
+Berr2 err2 g V={V(target2,g)-V(fb,g)*ratio}
+Bint g integral I={.002*V(err2,g)}
+Rint integral g 1Meg
+Cint integral g 180n
+Bis2 isamp2 g V={I(Vavg2_sense)}
+Ravg_i2 isamp2 slow_i2 1k
+Cavg_i2 slow_i2 g 60n
+Bdrive avg2 g V={V(active,g)*limit(V(target2,g)+.55*V(err2,g)+limit(V(integral,g),-.6,.6)-.40*V(isamp2,slow_i2)-2*max(V(isamp2,g)-8,0),0,.94*max(V(vin,g),0))}
+Vavg2_sense avg2 avg2_sense 0
+Ravg2_loss avg2_sense sw .033
+Bavg2_input vin g I={max(0,I(Vavg2_sense))*V(avg2,g)/max(2.9,V(vin,g))/.95+3u+120u*V(active,g)}
+.ends TPS566242_AVG
+
+.subckt FAN65008B_LT vin hv en pvcc vcc ext fb comp ss boot ph sw lg g params: gateok=1 delay=0 averaged=0
+.param fs=295098 rampoffset=.65 tdead=16n
+* The EN pin limit is a validity criterion. No claim about operation beyond it.
+REN en g 150k
+Bclamp en g I={max(V(en,g)-2.5,0)/200k}
+Bhvbias hv g I={166u*smoothen(V(hv,g),4.3,.12)}
+Bldo hv pvcc I={smoothen(V(hv,g),4.4,.15)*smoothen(V(en,g),1.22,.011)*(1-smoothen(V(ext,g),4.75,.035))*limit((5.06-V(pvcc,g))/1.8,0,.135)}
+Bext ext pvcc I={smoothen(V(ext,g),4.75,.035)*limit(V(ext,pvcc)/.7,0,.18)}
+Bdrive_current pvcc g I={.011*smoothen(V(pvcc,g),3.7,.1)*smoothen(V(en,g),1.22,.015)}
+Bvalid valid g V={gateok*smoothen(V(en,g),1.22,.012)*(1-smoothen(V(en,g),7.50,.060))*smoothen(V(vcc,g),3.85,.04)*smoothen(V(hv,g),4.35,.04)*smoothen(time,delay,20u)}
+Bss g ss I={5u*V(valid,g)-max(V(ss,g)-.64,0)/1k-(1-V(valid,g))*V(ss,g)/100}
+Rssdc ss g 1G
+Berror g err I={10*limit(min(V(ss,g),.6)-V(fb,g),-.008,.008)}
+Rerr err g 1k
+Cerr err g 159n
+Bcomp drive g V={limit(V(err,g)+.65,.48,2.6)}
+Rdrive drive comp 18
+Breq duty g V={limit((V(comp,g)-rampoffset)*25/max(V(hv,g),4.5),0,.93)}
+Bphase phase g V={time*fs-floor(time*fs)}
+Vhs_sense vin hv_switch 0
+Bhigh hi g V={if((1-averaged)*V(valid,g)>.5, if(V(duty,g)>.008, if(V(phase,g)<V(duty,g),if(V(phase,g)>tdead*fs,if(I(Vhs_sense)<13.4,1,0),0),0),0),0)}
+Blow lo g V={if((1-averaged)*V(valid,g)>.5, if(V(phase,g)>max(V(duty,g)+tdead*fs,2*tdead*fs),if(V(phase,g)<1-tdead*fs,1,0),0),0)}
+Supper hv_switch sw hi g high_main
+Slower sw g lo g low_main
+Dup sw hv_switch bdy_main
+Dlow g sw bdy_main
+Bavg_voltage avg g V={V(duty,g)*V(vin,g)}
+Vavg_sense avg avg_sense 0
+Ravg_loss avg_sense avg_out .026
+Bavg_path avg_out sw I={V(avg_out,sw)*(1e-8+125*averaged*pwr(V(valid,g),4))}
+Bavg_input vin g I={averaged*V(valid,g)*max(0,I(Vavg_sense))*V(duty,g)}
+Rkelvin ph sw .025
+Dboot pvcc boot D_BOOT
+Rbootleak boot ph 5Meg
+Rlg lg g 100Meg
+.ends FAN65008B_LT
+.model D_BOOT D(Is=8u N=1.15 Rs=1.2 Cjo=10p Bv=80)
+
+* TI SLUM811 is encrypted for PSpice. This LTspice model is a behavioral
+* synchronous emulator with 650 kHz nominal switching, startup and soft current limit.
+* It approximates D-CAP3 transients; it does not reproduce D-CAP3 internal ripple generation.
+.subckt TPS566242_LT vin sw en fb g params: switching=1 averaged=0 f2=650k
+Bactive active g V={switching*smoothen(V(vin,g),3.05,.08)*smoothen(V(en,g),1.32,.035)}
+Bsoft g ss2 I={10u*V(active,g)-max(V(ss2,g)-.625,0)/1k-(1-V(active,g))*V(ss2,g)/200}
+Csoft ss2 g 17n
+Rsoft ss2 g 1G
+Bint g integral I={.08*(min(V(ss2,g),.6)-V(fb,g))}
+Rint integral g 12k
+Cint integral g 33n
+Bsec_duty duty2 g V={limit(V(integral,g)+3.6*(min(V(ss2,g),.6)-V(fb,g)),0,.94)}
+Bphase2 phase2 g V={time*f2-floor(time*f2)}
+Vsense2 vin hi_supply 0
+Bhi2 hi2 g V={if((1-averaged)*V(active,g)>.5,if(V(phase2,g)<V(duty2,g),if(V(phase2,g)>.012,if(I(Vsense2)<9.0,1,0),0),0),0)}
+Blo2 lo2 g V={if((1-averaged)*V(active,g)>.5,if(V(phase2,g)>max(V(duty2,g)+.014,.028),if(V(phase2,g)<.988,1,0),0),0)}
+S2hi hi_supply sw hi2 g high_secondary
+S2lo sw g lo2 g low_secondary
+D2hi sw hi_supply bdy_secondary
+D2lo g sw bdy_secondary
+Bavg2_voltage avg2 g V={V(duty2,g)*V(vin,g)}
+Vavg2_sense avg2 avg2_sense 0
+Ravg2_loss avg2_sense avg2_out .025
+Bavg2_path avg2_out sw I={V(avg2_out,sw)*(1e-8+125*averaged*pwr(V(active,g),4))}
+Bavg2_input vin g I={averaged*V(active,g)*max(0,I(Vavg2_sense))*V(duty2,g)}
+Bquiescent vin g I={3u+120u*V(active,g)}
+.ends TPS566242_LT
+
+.subckt AP22653_LT vin out g
+* USB external load is enabled in the load profile, with an approximate switch turn on.
+BUSBswitch vin out I={smoothen(time,18m,80u)*smoothen(V(vin,g),3.7,.11)*limit(V(vin,out)/.075,-.02,1.05)}
+Rusb_off out g 330k
+.ends AP22653_LT

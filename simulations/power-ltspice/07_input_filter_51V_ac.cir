@@ -1,0 +1,38 @@
+* 07_input_filter_51V_ac | DC-biased passive input filter, QP2 linearized fully on
+.include models.lib
+.param AERS=.50 AECAP=1 MLCCS=1
+.temp 25
+Vbat connector 0 DC 51 AC 1
+Rbat connector battery_r .055
+Rpolar battery_r harness_r .025
+Cpolar battery_r harness_r 80m
+Rharness harness_r harness_l .030
+Lharness harness_l input_test 1u Rser=.001
+Rconnector input_test VIN .008
+RF2 VIN qp2d .045
+RQP2 qp2d VIN_SAFE .112
+CQp2 qp2d VIN_SAFE 330p
+RfiltDCR VIN_SAFE L5_internal .0084
+L5 L5_internal VIN_FILTERED Flux={4.7u*(.15*x+.85*37.9*atan(x/37.9))}
+RcoreL5 VIN_SAFE VIN_FILTERED 60
+CparL5 VIN_SAFE VIN_FILTERED 19p
+XC104 VIN_FILTERED 0 MLCC c0={4.7u*MLCCS} knee=43 floor=.20 r=7m l=.8n
+XC105 VIN_FILTERED 0 MLCC c0={4.7u*MLCCS} knee=43 floor=.20 r=7m l=.8n
+XC106 VIN_FILTERED 0 MLCC c0={4.7u*MLCCS} knee=43 floor=.20 r=7m l=.8n
+XC107 VIN_FILTERED 0 MLCC c0={4.7u*MLCCS} knee=43 floor=.20 r=7m l=.8n
+XC108 VIN_FILTERED 0 MLCC c0={4.7u*MLCCS} knee=43 floor=.20 r=7m l=.8n
+XC109 VIN_FILTERED 0 MLCC c0={4.7u*MLCCS} knee=43 floor=.20 r=7m l=.8n
+C110 VIN_FILTERED 0 100n Rser=18m Lser=.5n
+C114 VIN_FILTERED 0 {100u*AECAP} Rser={AERS} Lser=8n
+C115 VIN_FILTERED 0 {100u*AECAP} Rser={AERS} Lser=8n
+XC119 VIN_SAFE 0 MLCC c0={4.7u*MLCCS} knee=43 floor=.20 r=7m l=.8n
+C120 DAMP 0 {100u*AECAP} Rser={AERS} Lser=8n
+C121 DAMP 0 {100u*AECAP} Rser={AERS} Lser=8n
+R90 DAMP VIN_FILTERED 200m
+Ibias VIN_FILTERED 0 0.87146
+.save V(VIN_SAFE) V(VIN_FILTERED) V(VIN) V(DAMP)
+.ac dec 100 100 10Meg
+.meas ac transfer_1k FIND mag(V(VIN_FILTERED)) AT=1k
+.meas ac transfer_10k FIND mag(V(VIN_FILTERED)) AT=10k
+.meas ac transfer_295k FIND mag(V(VIN_FILTERED)) AT=295098
+.end

@@ -1,0 +1,9 @@
+# Preserve native Altium document bytes on each platform.
+*.PrjPcb -text
+*.SchDoc -text
+*.PcbDoc -text
+*.Harness -text
+*.PcbLib -text
+*.SchLib -text
+*.OutJob -text
+*.BomDoc -text
