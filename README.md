@@ -1,7 +1,12 @@
-# Can_Logger
+# RTE-40 CAN Logger
 
-RTE-40 CAN Logger hardware project for Altium Designer. Open `RTE_40_Can_Logger.PrjPcb` from the repository root.
+Archiwum projektu RTE-40 CAN Logger. Tutaj zbieramy symulacje, wyniki pomiarów, decyzje projektowe i materiały referencyjne. **Aktualny schemat, PCB i ich historię zmian prowadzimy w Altium.**
 
-The [power-supply simulation package](simulations/power-ltspice/README.md) contains LTspice models, scenarios and results for a 30–51 V battery input. Its README documents the reference topology used in the simulations.
+## Materiały
 
-[`standalone/Connector.SchDoc`](standalone/Connector.SchDoc) is a standalone sheet from the project directory. Its filename uses a Windows-compatible spelling.
+- [Symulacje zasilania w LTspice](simulations/power-ltspice/README.md) — modele, scenariusze dla wejścia 30–51 V, wyniki CSV i przebiegi. Pakiet opisuje topologię przyjętą w modelu.
+- [Migawka Altium z 5 grudnia 2026](archive/altium-2026-12-05/README.md) — kopia projektu zachowana do odniesienia i odtworzenia kontekstu symulacji.
+
+## Jak dodawać materiały
+
+Przy każdym badaniu zapisz datę, wersję lub identyfikator rewizji z Altium, warunki testu i wnioski. Dołącz pliki wejściowe oraz wyniki, jeśli pozwalają odtworzyć analizę. Oznacz, które wyniki pochodzą z symulacji, a które z pomiaru na płytce.
