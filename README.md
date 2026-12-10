@@ -1,12 +1,10 @@
 # RTE-40 CAN Logger
 
-Archiwum projektu RTE-40 CAN Logger. Tutaj zbieramy symulacje, wyniki pomiarów, decyzje projektowe i materiały referencyjne. **Aktualny schemat, PCB i ich historię zmian prowadzimy w Altium.**
+I designed the RTE-40 CAN Logger around a Raspberry Pi Compute Module 4 and an STM32F413. The carrier board includes three CAN interfaces, a cellular modem slot, and a power supply designed for a 30–51 V battery input.
 
-## Materiały
+This is my project archive. It documents the hardware design and the analyses behind it. I maintain the working schematic, PCB, and revision history in Altium.
 
-- [Symulacje zasilania w LTspice](simulations/power-ltspice/README.md) — modele, scenariusze dla wejścia 30–51 V, wyniki CSV i przebiegi. Pakiet opisuje topologię przyjętą w modelu.
-- [Migawka Altium z 5 grudnia 2026](archive/altium-2026-12-05/README.md) — kopia projektu zachowana do odniesienia i odtworzenia kontekstu symulacji.
+## Project materials
 
-## Jak dodawać materiały
-
-Przy każdym badaniu zapisz datę, wersję lub identyfikator rewizji z Altium, warunki testu i wnioski. Dołącz pliki wejściowe oraz wyniki, jeśli pozwalają odtworzyć analizę. Oznacz, które wyniki pochodzą z symulacji, a które z pomiaru na płytce.
+- [Power-supply simulations in LTspice](simulations/power-ltspice/README.md) — reproducible models, battery hot-plug and startup scenarios, load-step tests, input-filter analysis, and exported results.
+- [Altium design snapshot](archive/altium-2026-12-05/README.md) — a reference copy of the hardware design from 5 December 2026.

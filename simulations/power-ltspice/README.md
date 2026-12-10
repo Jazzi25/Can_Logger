@@ -1,29 +1,29 @@
-# RTE-40 CAN Logger — symulacje zasilania w LTspice
+# RTE-40 CAN Logger — LTspice power-supply simulations
 
-Model referencyjny dla wejścia z akumulatora **30–51 V**. Połączenia i obsadę wyjściową pobrano z Altium MCP. Wymagania dla topologii IC17 przyjętej w modelu są poniżej. Każdy plik `.cir` jest samodzielnym scenariuszem wczytującym `models.lib` z tego samego katalogu. Wyniki zapisano w LTspice 26.0.1.
+Reference model for a **30–51 V battery input**. The circuit connections and output-side component population were taken from Altium through MCP. Each `.cir` file runs independently and loads `models.lib` from the same directory. The results were generated with LTspice 26.0.1.
 
-## Topologia referencyjna
+## Reference topology
 
-- **EN/UVLO** jest połączony z dzielnikiem R83/R87 oraz C113. **HVBIAS** jest zasilane przez R84 i odsprzęgnięte przez C111.
-- **PVCC** zasila VCC przez rezystor 1 Ω. C112 odsprzęga PVCC, a C118 odsprzęga VCC. **EXTBIAS** pobiera napięcie z szyny 5 V.
-- R79 łączy **MODE** z siecią pinu **VCC** IC17.
-- Za L5 są C114/C115 **2 × 100 µF/63 V**. C120/C121 **2 × 100 µF/63 V** pracują w gałęzi tłumiącej z R90. Kondensatory MLCC i filtry FB2/FB3 są uwzględnione.
+- **EN/UVLO** connects to the R83/R87 divider and C113. R84 supplies **HVBIAS**, which C111 decouples.
+- **PVCC** feeds VCC through a 1 Ω resistor. C112 decouples PVCC and C118 decouples VCC. **EXTBIAS** connects to the 5 V rail.
+- R79 connects **MODE** to the **VCC** net of IC17 in the reference model.
+- C114 and C115 provide **2 × 100 µF, 63 V** downstream of L5. C120 and C121 provide **2 × 100 µF, 63 V** in the R90 damping branch. The model includes the MLCCs and the FB2/FB3 filters.
 
-## Scenariusze
+## Scenarios
 
-| Plik | Zakres |
+| File | Scenario |
 |---|---|
-| `01_hotplug_51V.cir` | Szybkie podanie 51 V z narastaniem 1 µs. Pomiar prądu wejścia, `VIN_SAFE`, `VIN_FILTERED` i energii w R90 przy wyłączonych stopniach mocy. |
-| `02_hotplug_51V_bounce.cir` | Wpięcie przez dłuższą wiązkę i model odbić styku. |
-| `03_start_51V_20ms_loadstep.cir` | Rampa 20 ms i skok obciążenia CM4 oraz gałęzi pomocniczych. |
-| `04_start_30V_5ms_loadstep.cir` | Rampa 5 ms na dolnym krańcu zakresu zasilania. |
-| `05_start_30V_cold_loadstep.cir` | Scenariusz −20 °C, większe ESR i impedancja źródła. |
-| `06_input_filter_30V_ac.cir`, `07_input_filter_51V_ac.cir` | Charakterystyka małosygnałowa filtra wejściowego przy dwóch polaryzacjach. |
+| `01_hotplug_51V.cir` | 51 V hot-plug with a 1 µs rise time. Measures input current, `VIN_SAFE`, `VIN_FILTERED`, and energy dissipated in R90 with the converters disabled. |
+| `02_hotplug_51V_bounce.cir` | Hot-plug through a longer wiring harness with simulated contact bounce. |
+| `03_start_51V_20ms_loadstep.cir` | 20 ms input ramp and a load step on the CM4 and auxiliary rails. |
+| `04_start_30V_5ms_loadstep.cir` | 5 ms input ramp at the lower end of the supply range. |
+| `05_start_30V_cold_loadstep.cir` | −20 °C scenario with higher ESR and source impedance. |
+| `06_input_filter_30V_ac.cir`, `07_input_filter_51V_ac.cir` | Small-signal input-filter response at 30 V and 51 V. |
 
-Otwórz wybrany plik `.cir` w LTspice, wybierz **Run**, a następnie **View → SPICE Error Log**. Zapisane pomiary są w `transient_results.csv` i `filter_ac_db.csv`. `start_51V_20ms_loadstep.png` pokazuje przebiegi scenariusza 03.
+Open a `.cir` file in LTspice, select **Run**, then open **View → SPICE Error Log**. The saved results are in [transient_results.csv](transient_results.csv) and [filter_ac_db.csv](filter_ac_db.csv). [The 51 V startup plot](start_51V_20ms_loadstep.png) shows the waveforms from scenario 03.
 
-## Założenia i ograniczenia
+## Assumptions and limitations
 
-Rezystancja i indukcyjność przewodu, impedancja akumulatora, obciążenia oraz część parametrów pojemności i pasożytów są założeniami scenariuszy. Model uwzględnia DC bias MLCC, ESR/ESL, nasycenie L4/L5 i aproksymację VDMOS QP2. F2 jest modelowany rezystancyjnie. Czas jego zadziałania i ograniczenia BMS wymagają danych z konkretnego układu.
+Cable resistance and inductance, battery impedance, loads, and some capacitance and parasitic parameters are scenario assumptions. The model includes MLCC DC bias, ESR and ESL, L4/L5 saturation, and a VDMOS approximation for QP2. F2 is modelled as a resistor. Its trip time and the BMS limits depend on the actual hardware.
 
-W analizach rozruchu pod obciążeniem stopnie mocy są uśrednione behawioralnie. Wyniki wskazują punkty do pomiaru na płytce, zwłaszcza 5 V przy CM4 i 1V05A za FB3. Weryfikacja rzeczywistych tętnień przełączania, marginesu fazy i EMI wymaga dalszych pomiarów lub odpowiednich modeli producentów.
+The startup and load-step scenarios use averaged behavioural models for the converters. The results identify points to check on the PCB, particularly 5 V at the CM4 and 1V05A after FB3. Switching ripple, phase margin, and EMI require further measurements or suitable manufacturer models.
