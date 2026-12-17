@@ -1,0 +1,50 @@
+* RTE40 Rd=330m L01_B1D1 | B: C126,C127 | D: C131,C132 | auxiliary rails = legacy test loads
+.include models.lib
+.param AERS=0.1 AECAP=1 MLCCS=1 LOADSTEP=24m
+.temp 25
+Vbat connector 0 PWL(0 0 100u 0 {100u+1u} 51)
+Rbat connector battery_r .055
+Rpolar battery_r harness_r .025
+Cpolar battery_r harness_r 80m
+Rharness harness_r harness_l .03
+Lharness harness_l input_test 1u Rser=.001
+Vinput input_test VIN 0
+Rconnector VIN f2in .008
+RF3 f2in NetF3_1 .045 tc1=.004
+XQP3 NetF3_1 GATE VIN_SAFE SI7113ADN_LT
+DDZ4 GATE VIN_SAFE Z12
+L5 L5_internal VIN_FILTERED Flux={4.7u*(.15*x+.85*37.9*atan(x/37.9))}
+RcoreL5 VIN_SAFE VIN_FILTERED 60
+CparL5 VIN_SAFE VIN_FILTERED 19p
+RfiltDCR VIN_SAFE L5_internal .0084 tc1=.0039
+Rin VIN_FILTERED 0 100k
+Ren EN_DIV 0 150k
+Rhv HVBIAS 0 300k
+XC116 VIN_FILTERED 0 MLCC c0={4.7u*MLCCS} knee=43 floor=.20 r=7m l=.8n
+XC117 VIN_FILTERED 0 MLCC c0={4.7u*MLCCS} knee=43 floor=.20 r=7m l=.8n
+XC118 VIN_FILTERED 0 MLCC c0={4.7u*MLCCS} knee=43 floor=.20 r=7m l=.8n
+XC119 VIN_FILTERED 0 MLCC c0={4.7u*MLCCS} knee=43 floor=.20 r=7m l=.8n
+XC120 VIN_FILTERED 0 MLCC c0={4.7u*MLCCS} knee=43 floor=.20 r=7m l=.8n
+XC121 VIN_FILTERED 0 MLCC c0={4.7u*MLCCS} knee=43 floor=.20 r=7m l=.8n
+C122 VIN_FILTERED 0 100n Rser=18m Lser=.5n
+XC123 HVBIAS 0 MLCC c0=470n knee=60 floor=.20 r=12m l=.5n
+C125 EN_DIV 0 47p Rser=18m Lser=.5n
+C126 VIN_FILTERED 0 {100u*AECAP} Rser={AERS} Lser=8n
+XC130 VIN_SAFE 0 MLCC c0={4.7u*MLCCS} knee=43 floor=.20 r=7m l=.8n
+C131 DAMP 0 {100u*AECAP} Rser={AERS} Lser=8n
+R90 VIN_FILTERED EN_DIV 100k
+R91 HVBIAS VIN_FILTERED 10
+R94 0 EN_DIV 5k
+Rdamp DAMP VIN_FILTERED 330m
+R98 0 GATE 100k
+.options plotwinsize=0 reltol=.001 abstol=1n method=gear numdgt=8
+.save V(VIN_SAFE) V(VIN_FILTERED) V(DAMP) I(Vinput) I(Rdamp) I(L5) V(HVBIAS) V(GATE) V(NetF3_1)
+.tran 0 2m 0 100n
+.meas tran safe MAX V(VIN_SAFE)
+.meas tran filt MAX V(VIN_FILTERED)
+.meas tran hv MAX V(HVBIAS)
+.meas tran iin MAX I(Vinput)
+.meas tran i2t INTEG I(Vinput)*I(Vinput)
+.meas tran i5 MAX I(L5)
+.meas tran ed INTEG V(DAMP,VIN_FILTERED)*I(Rdamp)
+.end

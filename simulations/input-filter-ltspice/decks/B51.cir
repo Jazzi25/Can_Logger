@@ -1,0 +1,55 @@
+* RTE40 B51 | linear model around 50.6883V / 50W output / 90% efficiency
+.param cap=1 esr=0.1 cm=2.51350916u
+.subckt fil src out safe params: b=2 d=2
+Rbat src batt .055
+Rpolar batt wire .025
+Cpolar batt wire 80m
+Rwire wire ll .03
+Lwire ll vin 1u Rser=1m
+Rconnect vin conn .008
+RF3 conn q .045
+RQP3 q safe .112
+Cqp q safe 330p
+C130 safe 0 {cm} Rser=8m Lser=.8n
+L5 safe out 4.7u Rser=.0084
+Rcore safe out 60
+CL5 safe out 19p
+C116to121 out 0 {6*cm} Rser=1.33333m Lser=.133333n
+C122 out 0 100n Rser=18m Lser=.5n
+Cbulk out 0 {max(1p,b*cap*100u)} Rser={esr/max(b,1)} Lser={8n/max(b,1)}
+Rdamp out damp .22
+Cdamp damp 0 {max(1p,d*cap*100u)} Rser={esr/max(d,1)} Lser={8n/max(d,1)}
+.ends fil
+Vsrc src 0 51 AC 1
+Vquiet quiet 0 51
+Xh00 src h00 s00 fil b=0 d=0
+Xz00 quiet z00 sz00 fil b=0 d=0
+Iexc00 0 z00 AC 1
+Xh01 src h01 s01 fil b=0 d=1
+Xz01 quiet z01 sz01 fil b=0 d=1
+Iexc01 0 z01 AC 1
+Xh02 src h02 s02 fil b=0 d=2
+Xz02 quiet z02 sz02 fil b=0 d=2
+Iexc02 0 z02 AC 1
+Xh10 src h10 s10 fil b=1 d=0
+Xz10 quiet z10 sz10 fil b=1 d=0
+Iexc10 0 z10 AC 1
+Xh11 src h11 s11 fil b=1 d=1
+Xz11 quiet z11 sz11 fil b=1 d=1
+Iexc11 0 z11 AC 1
+Xh12 src h12 s12 fil b=1 d=2
+Xz12 quiet z12 sz12 fil b=1 d=2
+Iexc12 0 z12 AC 1
+Xh20 src h20 s20 fil b=2 d=0
+Xz20 quiet z20 sz20 fil b=2 d=0
+Iexc20 0 z20 AC 1
+Xh21 src h21 s21 fil b=2 d=1
+Xz21 quiet z21 sz21 fil b=2 d=1
+Iexc21 0 z21 AC 1
+Xh22 src h22 s22 fil b=2 d=2
+Xz22 quiet z22 sz22 fil b=2 d=2
+Iexc22 0 z22 AC 1
+.save V(h00) V(z00) V(s00) V(h01) V(z01) V(s01) V(h02) V(z02) V(s02) V(h10) V(z10) V(s10) V(h11) V(z11) V(s11) V(h12) V(z12) V(s12) V(h20) V(z20) V(s20) V(h21) V(z21) V(s21) V(h22) V(z22) V(s22)
+.options numdgt=8 plotwinsize=0 method=gear reltol=.0001
+.ac dec 180 10 1Meg
+.end

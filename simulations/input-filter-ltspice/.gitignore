@@ -1,0 +1,4 @@
+*.raw
+*.db
+*.zip
+__pycache__/

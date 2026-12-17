@@ -1,0 +1,193 @@
+* RTE40 T03_B0D1 | B: C126,C127 | D: C131,C132 | auxiliary rails = legacy test loads
+.include models.lib
+.param AERS=.50 AECAP=1 MLCCS=1 LOADSTEP=33m
+.temp 25
+Vbat connector 0 PWL(0 0 100u 0 {100u+20m} 51)
+Rbat connector battery_r .055
+Rpolar battery_r harness_r .025
+Cpolar battery_r harness_r 80m
+Rharness harness_r harness_l .03
+Lharness harness_l input_test 1u Rser=.001
+Vinput input_test VIN 0
+Rconnector VIN f2in .008
+RF3 f2in NetF3_1 .045 tc1=.004
+XQP3 NetF3_1 GATE VIN_SAFE SI7113ADN_LT
+DDZ4 GATE VIN_SAFE Z12
+L5 L5_internal VIN_FILTERED Flux={4.7u*(.15*x+.85*37.9*atan(x/37.9))}
+RcoreL5 VIN_SAFE VIN_FILTERED 60
+CparL5 VIN_SAFE VIN_FILTERED 19p
+RfiltDCR VIN_SAFE L5_internal .0084 tc1=.0039
+Vmain VIN_FILTERED VIN_IC 0
+XIC17 VIN_IC HVBIAS EN_DIV PVCC_PIN VCC_PIN 5V DCDC5_FB COMP SS BOOT NetC101_2 SW LG 0 FAN65008B_AVG gateok=1 delay=20.5m
+L4 SW L4_out Flux={4.7u*(.15*x+.85*37.9*atan(x/37.9))}
+RL4 L4_out l4sense .007 tc1=.0039
+CL4 SW l4sense 19p
+VL4 l4sense 5V 0
+C98 NetC98_1 DCDC5_FB 330n Rser=18m Lser=.5n
+C99 DCDC5_FB NetC99_2 10n Rser=18m Lser=.5n
+C100 COMP DCDC5_FB 3.3n Rser=18m Lser=.5n
+C101 NetC101_1 NetC101_2 100n Rser=18m Lser=.5n
+XC103 5V 0 MLCC c0=10u knee=11 floor=.20 r=12m l=.5n
+XC104 5V 0 MLCC c0=47u knee=7.1 floor=.15 r=4m l=.7n
+XC105 5V 0 MLCC c0=47u knee=7.1 floor=.15 r=4m l=.7n
+XC106 5V 0 MLCC c0=47u knee=7.1 floor=.15 r=4m l=.7n
+XC107 5V 0 MLCC c0=47u knee=7.1 floor=.15 r=4m l=.7n
+XC108 5V 0 MLCC c0=47u knee=7.1 floor=.15 r=4m l=.7n
+XC109 5V 0 MLCC c0=47u knee=7.1 floor=.15 r=4m l=.7n
+XC110 5V 0 MLCC c0=47u knee=7.1 floor=.15 r=4m l=.7n
+XC111 5V 0 MLCC c0=47u knee=7.1 floor=.15 r=4m l=.7n
+XC112 5V 0 MLCC c0=47u knee=7.1 floor=.15 r=4m l=.7n
+XC113 5V 0 MLCC c0=47u knee=7.1 floor=.15 r=4m l=.7n
+XC114 5V 0 MLCC c0=22u knee=9 floor=.12 r=5m l=.6n
+XC115 5V 0 MLCC c0=22u knee=9 floor=.12 r=5m l=.6n
+XC116 VIN_FILTERED 0 MLCC c0={4.7u*MLCCS} knee=43 floor=.20 r=7m l=.8n
+XC117 VIN_FILTERED 0 MLCC c0={4.7u*MLCCS} knee=43 floor=.20 r=7m l=.8n
+XC118 VIN_FILTERED 0 MLCC c0={4.7u*MLCCS} knee=43 floor=.20 r=7m l=.8n
+XC119 VIN_FILTERED 0 MLCC c0={4.7u*MLCCS} knee=43 floor=.20 r=7m l=.8n
+XC120 VIN_FILTERED 0 MLCC c0={4.7u*MLCCS} knee=43 floor=.20 r=7m l=.8n
+XC121 VIN_FILTERED 0 MLCC c0={4.7u*MLCCS} knee=43 floor=.20 r=7m l=.8n
+C122 VIN_FILTERED 0 100n Rser=18m Lser=.5n
+XC123 HVBIAS 0 MLCC c0=470n knee=60 floor=.20 r=12m l=.5n
+XC124 PVCC_PIN 0 MLCC c0=4.7u knee=11 floor=.20 r=12m l=.5n
+C125 EN_DIV 0 47p Rser=18m Lser=.5n
+C128 SS 0 100n Rser=18m Lser=.5n
+XC129 VCC_PIN 0 MLCC c0=1u knee=11 floor=.20 r=12m l=.5n
+XC130 VIN_SAFE 0 MLCC c0={4.7u*MLCCS} knee=43 floor=.20 r=7m l=.8n
+C131 DAMP 0 {100u*AECAP} Rser={AERS} Lser=8n
+C102 5V 0 100n Rser=18m Lser=.5n
+R85 COMP NetC98_1 330
+R99 MODE VCC_PIN 2.2k
+R88 5V NetC99_2 100
+R87 BOOT NetC101_1 2
+R89 5V DCDC5_FB 22k
+R90 VIN_FILTERED EN_DIV 100k
+R91 HVBIAS VIN_FILTERED 10
+R94 0 EN_DIV 5k
+R95 0 RT 38.3k
+R96 0 ILIM 160k
+Rdamp DAMP VIN_FILTERED 220m
+R98 0 GATE 100k
+R92 DCDC5_FB 0 3k
+R93 PVCC_PIN VCC_PIN 1
+XC16 5V_VS1 0 MLCC c0=22u knee=4.8 floor=.12 r=5m l=.6n
+XC17 5V_VS1 0 MLCC c0=4.7u knee=11 floor=.20 r=12m l=.5n
+C18 5V_VS1 0 100n Rser=18m Lser=.5n
+XC19 1V05 0 MLCC c0=22u knee=4.8 floor=.12 r=5m l=.6n
+XC20 1V05 0 MLCC c0=22u knee=4.8 floor=.12 r=5m l=.6n
+XC21 1V05 0 MLCC c0=22u knee=4.8 floor=.12 r=5m l=.6n
+XC22 5V_VS2 0 MLCC c0=22u knee=4.8 floor=.12 r=5m l=.6n
+XC23 5V_VS2 0 MLCC c0=4.7u knee=11 floor=.20 r=12m l=.5n
+C24 5V_VS2 0 100n Rser=18m Lser=.5n
+XC25 3V3 0 MLCC c0=22u knee=4.8 floor=.12 r=5m l=.6n
+XC26 3V3 0 MLCC c0=22u knee=4.8 floor=.12 r=5m l=.6n
+XC27 3V3 0 MLCC c0=22u knee=4.8 floor=.12 r=5m l=.6n
+XC28 3V3 0 MLCC c0=10u knee=11 floor=.20 r=12m l=.5n
+XC29 3V3A 0 MLCC c0=10u knee=11 floor=.20 r=12m l=.5n
+C30 3V3A 0 100n Rser=18m Lser=.5n
+C31 3V3A 0 100n Rser=18m Lser=.5n
+C32 3V3A 0 100n Rser=18m Lser=.5n
+C33 3V3A 0 100n Rser=18m Lser=.5n
+C34 3V3A 0 100n Rser=18m Lser=.5n
+C35 3V3A 0 100n Rser=18m Lser=.5n
+C36 3V3A 0 100n Rser=18m Lser=.5n
+C37 3V3A 0 100n Rser=18m Lser=.5n
+XC38 RTC_BAT 0 MLCC c0=220u knee=2.1 floor=.12 r=6m l=.7n
+XC39 RTC_BAT 0 MLCC c0=220u knee=2.1 floor=.12 r=6m l=.7n
+XC40 RTC_BAT 0 MLCC c0=220u knee=2.1 floor=.12 r=6m l=.7n
+XC41 RTC_BAT 0 MLCC c0=220u knee=2.1 floor=.12 r=6m l=.7n
+XC42 5V_VS3 0 MLCC c0=22u knee=4.8 floor=.12 r=5m l=.6n
+XC43 5V_VS3 0 MLCC c0=4.7u knee=11 floor=.20 r=12m l=.5n
+C44 5V_VS3 0 100n Rser=18m Lser=.5n
+XC45 3V8 0 MLCC c0=22u knee=4.8 floor=.12 r=5m l=.6n
+XC46 3V8 0 MLCC c0=22u knee=4.8 floor=.12 r=5m l=.6n
+XC47 3V8 0 MLCC c0=22u knee=4.8 floor=.12 r=5m l=.6n
+XC48 1V05 0 MLCC c0=10u knee=11 floor=.20 r=12m l=.5n
+XC49 1V05A 0 MLCC c0=10u knee=11 floor=.20 r=12m l=.5n
+C50 1V05A 0 100n Rser=18m Lser=.5n
+C51 1V05A 0 100n Rser=18m Lser=.5n
+C52 1V05A 0 100n Rser=18m Lser=.5n
+C53 1V05A 0 100n Rser=18m Lser=.5n
+C54 1V05A 0 100n Rser=18m Lser=.5n
+C55 1V05A 0 100n Rser=18m Lser=.5n
+C56 1V05A 0 100n Rser=18m Lser=.5n
+C57 1V05A 0 100n Rser=18m Lser=.5n
+R18 1V05 FB_1V05 7.5k
+R19 3V3 FB_3V3 135k
+R20 NetR20_1 5V_VS1 10k
+R21 NetR21_1 5V_VS2 10k
+R22 0 FB_3V3 30k
+R23 0 FB_1V05 10k
+R24 0 NetR20_1 10k
+R25 0 NetR21_1 10k
+R26 3V8 FB_3V8 160k
+R27 NetR27_1 5V_VS3 10k
+R28 0 FB_3V8 30k
+R29 0 NetR27_1 10k
+R30 0 NetDZ1_2 10k
+Rled5 5V NetOL4_2 2.2k
+Rled33 3V3 NetOL6_2 1k
+Rled38 3V8 NetOL7_2 1k
+XC75 5V_USB 0 MLCC c0=10u knee=11 floor=.20 r=12m l=.5n
+C78 3V8 0 33p Rser=18m Lser=.5n
+C79 3V8 0 100n Rser=18m Lser=.5n
+C80 3V8 0 100n Rser=18m Lser=.5n
+C81 3V8 0 100n Rser=18m Lser=.5n
+C82 3V8 0 {100u*AECAP} Rser={AERS} Lser=8n
+C83 3V8 0 {100u*AECAP} Rser={AERS} Lser=8n
+XVS1 5V_VS1 NetL1_1 NetR20_1 FB_1V05 0 TPS566242_AVG switching=1 ratio=1.75 f2=643000
+L1 NetL1_1 1V05 2.2u Rser=4.5m Cpar=9p
+XVS2 5V_VS2 NetL2_1 NetR21_1 FB_3V3 0 TPS566242_AVG switching=1 ratio=5.5 f2=650000
+L2 NetL2_1 3V3 2.2u Rser=4.5m Cpar=9p
+XVS3 5V_VS3 NetL3_1 NetR27_1 FB_3V8 0 TPS566242_AVG switching=1 ratio=6.33333333 f2=656000
+L3 NetL3_1 3V8 2.2u Rser=4.5m Cpar=9p
+XFB2 3V3 3V3A BLM18KG221
+XFB3 1V05 1V05A BLM18KG221
+DOL4 NetOL4_2 0 REDLED
+DOL6 NetOL6_2 0 REDLED
+DOL7 NetOL7_2 0 REDLED
+Vcoin coincell 0 3
+Rcoin coincell RTC_BAT_RAW 25
+RF1 RTC_BAT_RAW NetF1_2 .12
+MQP1 NetF1_2 NetDZ1_2 RTC_BAT RTC_BAT RTCMOS
+DDZ1 NetDZ1_2 RTC_BAT Z12
+Rrtc RTC_BAT 0 1.5Meg
+R5a 5V path_a .010
+L5a path_a 5V_VS1 10n Rser=.003
+R5b 5V path_b .012
+L5b path_b 5V_VS2 15n Rser=.003
+R5c 5V path_c .014
+L5c path_c 5V_VS3 20n Rser=.003
+R5cm 5V path_cm .018
+L5cm path_cm 5V_CM4 30n Rser=.002
+XCM_CAP 5V_CM4 0 MLCC c0=22u knee=11 floor=.20 r=6m l=.7n
+VloadCM 5V_CM4 cm_sink 0
+Bcm cm_sink 0 I={smoothen(V(cm_sink),3.7,.15)*(0.55+1.65*smoothen(time,17m,.3m)+2.5*smoothen(time,LOADSTEP,8u)-2.5*smoothen(time,LOADSTEP+4m,8u))}
+Bload1 1V05 0 I={smoothen(V(1V05),.75,.035)*(.10+.60*smoothen(time,LOADSTEP+1m,8u))}
+Bload1a 1V05A 0 I={smoothen(V(1V05A),.75,.035)*(.12+.25*smoothen(time,LOADSTEP+1m,8u))}
+Bload3 3V3 0 I={smoothen(V(3V3),2.7,.12)*(.30+.50*smoothen(time,LOADSTEP+1m,8u))}
+Bload3a 3V3A 0 I={smoothen(V(3V3A),2.7,.12)*(.15+.22*smoothen(time,LOADSTEP+1m,8u))}
+Bmodem 3V8 0 I={smoothen(V(3V8),3.2,.1)*(.18+1.85*smoothen(time,LOADSTEP+1m,8u)-1.85*smoothen(time,LOADSTEP+3m,8u))}
+R5usb 5V path_usb .016
+L5usb path_usb 5V_USB 20n Rser=.004
+XUSB 5V_USB VBUS 0 AP22653_LT
+XUSB_CAP VBUS 0 MLCC c0=10u knee=11 floor=.20 r=.02 l=1n
+BUSB VBUS 0 I={.40*smoothen(V(VBUS),3.8,.15)*smoothen(time,LOADSTEP+1m,10u)}
+RpathVCC VCC 0 100Meg
+.options plotwinsize=0 reltol=.001 abstol=1n method=gear numdgt=8
+.tran 0 38m 0 800n
+.save V(VIN_SAFE) V(VIN_FILTERED) V(DAMP) V(5V) V(5V_CM4) I(Vinput) I(Rdamp) I(L5) V(HVBIAS) V(EN_DIV) I(Vmain)
+.meas tran safe MAX V(VIN_SAFE)
+.meas tran filt MAX V(VIN_FILTERED)
+.meas tran hv MAX V(HVBIAS)
+.meas tran iin MAX I(Vinput)
+.meas tran i2t INTEG I(Vinput)*I(Vinput)
+.meas tran i5 MAX I(L5)
+.meas tran ed INTEG V(DAMP,VIN_FILTERED)*I(Rdamp)
+.meas tran v5 MAX V(5V)
+.meas tran cmmin MIN V(5V_CM4) FROM={LOADSTEP-100u} TO={LOADSTEP+4.8m}
+.meas tran cmmax MAX V(5V_CM4) FROM={LOADSTEP-100u} TO={LOADSTEP+4.8m}
+.meas tran fmin MIN V(VIN_FILTERED) FROM={LOADSTEP-100u} TO={LOADSTEP+4.8m}
+.meas tran fmax MAX V(VIN_FILTERED) FROM={LOADSTEP-100u} TO={LOADSTEP+4.8m}
+.meas tran bmin MIN V(5V) FROM={LOADSTEP-100u} TO={LOADSTEP+4.8m}
+.meas tran bmax MAX V(5V) FROM={LOADSTEP-100u} TO={LOADSTEP+4.8m}
+.end

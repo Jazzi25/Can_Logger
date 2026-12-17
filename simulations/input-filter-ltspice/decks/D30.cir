@@ -1,0 +1,47 @@
+* RTE40 D30 | linear model around 29.4637V / 50W output / 90% efficiency
+.param cap=1 esr=0.5 cm=3.49868690u
+.subckt fil src out safe params: b=2 d=2
+Rbat src batt .055
+Rpolar batt wire .025
+Cpolar batt wire 80m
+Rwire wire ll .03
+Lwire ll vin 1u Rser=1m
+Rconnect vin conn .008
+RF3 conn q .045
+RQP3 q safe .112
+Cqp q safe 330p
+C130 safe 0 {cm} Rser=8m Lser=.8n
+L5 safe out 4.7u Rser=.0084
+Rcore safe out 60
+CL5 safe out 19p
+C116to121 out 0 {6*cm} Rser=1.33333m Lser=.133333n
+C122 out 0 100n Rser=18m Lser=.5n
+Cbulk out 0 {max(1p,b*cap*100u)} Rser={esr/max(b,1)} Lser={8n/max(b,1)}
+Rdamp out damp .22
+Cdamp damp 0 {max(1p,d*cap*100u)} Rser={esr/max(d,1)} Lser={8n/max(d,1)}
+.ends fil
+Vsrc src 0 30 AC 1
+Vload power 0 PWL(0 5 500u 5 510u 50 2m 50 2.01m 5)
+Vquiet quiet 0 30
+Xh00 src h00 s00 fil b=0 d=0
+Bload00 h00 0 I={(V(power))/(.90*max(V(h00),10))}
+Xh01 src h01 s01 fil b=0 d=1
+Bload01 h01 0 I={(V(power))/(.90*max(V(h01),10))}
+Xh02 src h02 s02 fil b=0 d=2
+Bload02 h02 0 I={(V(power))/(.90*max(V(h02),10))}
+Xh10 src h10 s10 fil b=1 d=0
+Bload10 h10 0 I={(V(power))/(.90*max(V(h10),10))}
+Xh11 src h11 s11 fil b=1 d=1
+Bload11 h11 0 I={(V(power))/(.90*max(V(h11),10))}
+Xh12 src h12 s12 fil b=1 d=2
+Bload12 h12 0 I={(V(power))/(.90*max(V(h12),10))}
+Xh20 src h20 s20 fil b=2 d=0
+Bload20 h20 0 I={(V(power))/(.90*max(V(h20),10))}
+Xh21 src h21 s21 fil b=2 d=1
+Bload21 h21 0 I={(V(power))/(.90*max(V(h21),10))}
+Xh22 src h22 s22 fil b=2 d=2
+Bload22 h22 0 I={(V(power))/(.90*max(V(h22),10))}
+.save V(h00) V(h01) V(h02) V(h10) V(h11) V(h12) V(h20) V(h21) V(h22)
+.options numdgt=8 plotwinsize=0 method=gear reltol=.0005
+.tran 0 3m 0 100n
+.end

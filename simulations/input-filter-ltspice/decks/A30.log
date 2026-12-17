@@ -1,0 +1,106 @@
+LTspice 26.0.1 for Windows
+Circuit: A30.cir
+Start Time: Thu Dec 17 08:31:28 2026
+Options:numdgt=8 plotwinsize=0 method=gear reltol=.0001
+solver = Normal
+Maximum thread count: 12
+tnom = 27
+temp = 27
+method = Gear
+reltol = 0.0001
+xh00:C130: Increased Cpar to 3.49869e-12
+xh00:C116to121: Increased Cpar to 2.09921e-11
+xh00:C122: Increased Cpar to 1e-13
+xh00:Cbulk: Increased Cpar to 1e-18
+xh00:Cdamp: Increased Cpar to 1e-18
+xz00:C130: Increased Cpar to 3.49869e-12
+xz00:C116to121: Increased Cpar to 2.09921e-11
+xz00:C122: Increased Cpar to 1e-13
+xz00:Cbulk: Increased Cpar to 1e-18
+xz00:Cdamp: Increased Cpar to 1e-18
+xh01:C130: Increased Cpar to 3.49869e-12
+xh01:C116to121: Increased Cpar to 2.09921e-11
+xh01:C122: Increased Cpar to 1e-13
+xh01:Cbulk: Increased Cpar to 1e-18
+xh01:Cdamp: Increased Cpar to 1e-10
+xz01:C130: Increased Cpar to 3.49869e-12
+xz01:C116to121: Increased Cpar to 2.09921e-11
+xz01:C122: Increased Cpar to 1e-13
+xz01:Cbulk: Increased Cpar to 1e-18
+xz01:Cdamp: Increased Cpar to 1e-10
+xh02:C130: Increased Cpar to 3.49869e-12
+xh02:C116to121: Increased Cpar to 2.09921e-11
+xh02:C122: Increased Cpar to 1e-13
+xh02:Cbulk: Increased Cpar to 1e-18
+xh02:Cdamp: Increased Cpar to 2e-10
+xz02:C130: Increased Cpar to 3.49869e-12
+xz02:C116to121: Increased Cpar to 2.09921e-11
+xz02:C122: Increased Cpar to 1e-13
+xz02:Cbulk: Increased Cpar to 1e-18
+xz02:Cdamp: Increased Cpar to 2e-10
+xh10:C130: Increased Cpar to 3.49869e-12
+xh10:C116to121: Increased Cpar to 2.09921e-11
+xh10:C122: Increased Cpar to 1e-13
+xh10:Cbulk: Increased Cpar to 1e-10
+xh10:Cdamp: Increased Cpar to 1e-18
+xz10:C130: Increased Cpar to 3.49869e-12
+xz10:C116to121: Increased Cpar to 2.09921e-11
+xz10:C122: Increased Cpar to 1e-13
+xz10:Cbulk: Increased Cpar to 1e-10
+xz10:Cdamp: Increased Cpar to 1e-18
+xh11:C130: Increased Cpar to 3.49869e-12
+xh11:C116to121: Increased Cpar to 2.09921e-11
+xh11:C122: Increased Cpar to 1e-13
+xh11:Cbulk: Increased Cpar to 1e-10
+xh11:Cdamp: Increased Cpar to 1e-10
+xz11:C130: Increased Cpar to 3.49869e-12
+xz11:C116to121: Increased Cpar to 2.09921e-11
+xz11:C122: Increased Cpar to 1e-13
+xz11:Cbulk: Increased Cpar to 1e-10
+xz11:Cdamp: Increased Cpar to 1e-10
+xh12:C130: Increased Cpar to 3.49869e-12
+xh12:C116to121: Increased Cpar to 2.09921e-11
+xh12:C122: Increased Cpar to 1e-13
+xh12:Cbulk: Increased Cpar to 1e-10
+xh12:Cdamp: Increased Cpar to 2e-10
+xz12:C130: Increased Cpar to 3.49869e-12
+xz12:C116to121: Increased Cpar to 2.09921e-11
+xz12:C122: Increased Cpar to 1e-13
+xz12:Cbulk: Increased Cpar to 1e-10
+xz12:Cdamp: Increased Cpar to 2e-10
+xh20:C130: Increased Cpar to 3.49869e-12
+xh20:C116to121: Increased Cpar to 2.09921e-11
+xh20:C122: Increased Cpar to 1e-13
+xh20:Cbulk: Increased Cpar to 2e-10
+xh20:Cdamp: Increased Cpar to 1e-18
+xz20:C130: Increased Cpar to 3.49869e-12
+xz20:C116to121: Increased Cpar to 2.09921e-11
+xz20:C122: Increased Cpar to 1e-13
+xz20:Cbulk: Increased Cpar to 2e-10
+xz20:Cdamp: Increased Cpar to 1e-18
+xh21:C130: Increased Cpar to 3.49869e-12
+xh21:C116to121: Increased Cpar to 2.09921e-11
+xh21:C122: Increased Cpar to 1e-13
+xh21:Cbulk: Increased Cpar to 2e-10
+xh21:Cdamp: Increased Cpar to 1e-10
+xz21:C130: Increased Cpar to 3.49869e-12
+xz21:C116to121: Increased Cpar to 2.09921e-11
+xz21:C122: Increased Cpar to 1e-13
+xz21:Cbulk: Increased Cpar to 2e-10
+xz21:Cdamp: Increased Cpar to 1e-10
+xh22:C130: Increased Cpar to 3.49869e-12
+xh22:C116to121: Increased Cpar to 2.09921e-11
+xh22:C122: Increased Cpar to 1e-13
+xh22:Cbulk: Increased Cpar to 2e-10
+xh22:Cdamp: Increased Cpar to 2e-10
+xz22:C130: Increased Cpar to 3.49869e-12
+xz22:C116to121: Increased Cpar to 2.09921e-11
+xz22:C122: Increased Cpar to 1e-13
+xz22:Cbulk: Increased Cpar to 2e-10
+xz22:Cdamp: Increased Cpar to 2e-10
+Direct Newton iteration succeeded in finding operating point.
+Total elapsed time: 12.789 seconds.
+
+Files loaded:
+A30.cir
+

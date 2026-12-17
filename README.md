@@ -11,6 +11,8 @@ Embedded hardware design for a three-channel CAN data logger on a 30–51 V batt
 
 ## Power-supply analysis
 
+The [input-filter study](simulations/input-filter-ltspice/README.md) compares nine capacitor configurations and six damping resistances. The working schematic uses C126 and C131 with a 220 mΩ damping resistor.
+
 The LTspice study covers battery hot-plug at 51 V, startup at both ends of the input range, load steps, a −20 °C scenario, and the input filter’s small-signal response. In the simulated 51 V hot-plug case with contact bounce, the peak reached **63.6 V before the input filter** and **52.6 V at the buck converter input**. These values come from the reference model, with the converters disabled for that test.
 
 [Simulation setup and results](simulations/power-ltspice/README.md) · [Transient data](simulations/power-ltspice/transient_results.csv) · [51 V startup waveform](simulations/power-ltspice/start_51V_20ms_loadstep.png)

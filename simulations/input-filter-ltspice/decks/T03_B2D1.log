@@ -1,0 +1,67 @@
+LTspice 26.0.1 for Windows
+Circuit: T03_B2D1.cir
+Start Time: Thu Dec 17 08:29:44 2026
+Options:plotwinsize=0 reltol=.001 abstol=1n method=gear numdgt=8
+solver = Normal
+Maximum thread count: 12
+tnom = 27
+temp = 25
+method = Gear
+abstol = 1e-09
+C98: Increased Cpar to 3.3e-13
+C99: Increased Cpar to 1e-14
+C100: Increased Cpar to 3.3e-15
+C101: Increased Cpar to 1e-13
+C122: Increased Cpar to 1e-13
+C125: Increased Cpar to 4.7e-17
+C126: Increased Cpar to 1e-10
+C127: Increased Cpar to 1e-10
+C128: Increased Cpar to 1e-13
+C131: Increased Cpar to 1e-10
+C102: Increased Cpar to 1e-13
+C18: Increased Cpar to 1e-13
+C24: Increased Cpar to 1e-13
+C30: Increased Cpar to 1e-13
+C31: Increased Cpar to 1e-13
+C32: Increased Cpar to 1e-13
+C33: Increased Cpar to 1e-13
+C34: Increased Cpar to 1e-13
+C35: Increased Cpar to 1e-13
+C36: Increased Cpar to 1e-13
+C37: Increased Cpar to 1e-13
+C44: Increased Cpar to 1e-13
+C50: Increased Cpar to 1e-13
+C51: Increased Cpar to 1e-13
+C52: Increased Cpar to 1e-13
+C53: Increased Cpar to 1e-13
+C54: Increased Cpar to 1e-13
+C55: Increased Cpar to 1e-13
+C56: Increased Cpar to 1e-13
+C57: Increased Cpar to 1e-13
+C78: Increased Cpar to 3.3e-17
+C79: Increased Cpar to 1e-13
+C80: Increased Cpar to 1e-13
+C81: Increased Cpar to 1e-13
+C82: Increased Cpar to 1e-10
+C83: Increased Cpar to 1e-10
+Direct Newton iteration succeeded in finding operating point.
+Total elapsed time: 2.568 seconds.
+
+Files loaded:
+T03_B2D1.cir
+models.lib
+
+safe: MAX(V(VIN_SAFE))=50.9928586156 FROM 0 TO 0.038
+filt: MAX(V(VIN_FILTERED))=50.9926495975 FROM 0 TO 0.038
+hv: MAX(V(HVBIAS))=50.921865009 FROM 0 TO 0.038
+iin: MAX(I(Vinput))=1.22011680202 FROM 0 TO 0.038
+i2t: INTEG(I(Vinput)*I(Vinput))=0.0169194443428 FROM 0 TO 0.038
+i5: MAX(I(L5))=1.2031654985 FROM 0 TO 0.038
+ed: INTEG(V(DAMP,VIN_FILTERED)*I(Rdamp))=0.000287500134502 FROM 0 TO 0.038
+v5: MAX(V(5V))=5.26810008093 FROM 0 TO 0.038
+cmmin: MIN(V(5V_CM4) )=4.75290909408 FROM 0.0329 TO 0.0378
+cmmax: MAX(V(5V_CM4) )=5.224107047 FROM 0.0329 TO 0.0378
+fmin: MIN(V(VIN_FILTERED) )=50.7698325596 FROM 0.0329 TO 0.0378
+fmax: MAX(V(VIN_FILTERED) )=50.9235343431 FROM 0.0329 TO 0.0378
+bmin: MIN(V(5V) )=4.84691841354 FROM 0.0329 TO 0.0378
+bmax: MAX(V(5V) )=5.26810008093 FROM 0.0329 TO 0.0378

@@ -1,0 +1,32 @@
+LTspice 26.0.1 for Windows
+Circuit: Y02_B2D2.cir
+Start Time: Thu Dec 17 08:33:01 2026
+Options:plotwinsize=0 reltol=.0003 abstol=1n method=gear numdgt=8
+solver = Normal
+Maximum thread count: 12
+tnom = 27
+temp = 25
+method = Gear
+abstol = 1e-09
+reltol = 0.0003
+C122: Increased Cpar to 1e-13
+C125: Increased Cpar to 4.7e-17
+C126: Increased Cpar to 8e-11
+C127: Increased Cpar to 8e-11
+C131: Increased Cpar to 8e-11
+C132: Increased Cpar to 8e-11
+.OP point found by inspection.
+.OP point found by inspection.
+Total elapsed time: 1.098 seconds.
+
+Files loaded:
+Y02_B2D2.cir
+models.lib
+
+safe: MAX(V(VIN_SAFE))=60.6016309785 FROM 0 TO 0.002
+filt: MAX(V(VIN_FILTERED))=50.9022385123 FROM 0 TO 0.002
+hv: MAX(V(HVBIAS))=50.9003795466 FROM 0 TO 0.002
+iin: MAX(I(Vinput))=100.543711256 FROM 0 TO 0.002
+i2t: INTEG(I(Vinput)*I(Vinput))=0.884119653679 FROM 0 TO 0.002
+i5: MAX(I(L5))=124.235201265 FROM 0 TO 0.002
+ed: INTEG(V(DAMP,VIN_FILTERED)*I(Rdamp))=0.0374433402862 FROM 0 TO 0.002
